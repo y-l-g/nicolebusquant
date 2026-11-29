@@ -21,6 +21,14 @@
     matchMedia('(min-width: 761px)').addEventListener('change', e => { if (e.matches) setOpen(false); });
   }
 
+  /* En-tête fixe : un filet discret dès que la page a défilé */
+  const header = $('.site-header');
+  if (header) {
+    const edge = () => header.classList.toggle('is-scrolled', window.scrollY > 4);
+    window.addEventListener('scroll', edge, { passive: true });
+    edge();
+  }
+
   /* Le trait : il part du bord gauche de l'écran, dessine la lampe (et le divan),
      puis repart jusqu'au bord droit. Épaisseur constante à l'écran. */
   const ills = $$('svg.ill');
