@@ -186,6 +186,34 @@ address { font-style: normal; }
 .nav .nav-rdv { color: var(--accent); }
 .nav .nav-rdv:hover { color: var(--accent); }
 
+.nav { margin-left: auto; }
+
+/* l'interrupteur de l'en-tête : une petite lampe allumée ; la nuit, éteinte */
+.light-switch {
+  display: none; place-items: center; position: relative; flex: none;
+  width: 2.5rem; height: 2.75rem; margin: 0 -.6rem 0 -1.1rem; padding: 0;
+  background: none; border: 0; cursor: pointer; color: var(--ink-3);
+  transition: color .4s var(--ease);
+}
+.js .light-switch { display: grid; }
+.light-switch::before {        /* le halo, très doux */
+  content: ""; position: absolute; left: 50%; top: 38%; width: 2.6rem; height: 2.6rem;
+  transform: translate(-50%, -50%); border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--lamp) 55%, transparent), transparent);
+  opacity: var(--glow); transition: opacity .8s ease;
+}
+.light-switch svg { width: 12px; height: auto; overflow: visible; position: relative; }
+.light-switch path { fill: none; stroke: currentColor; stroke-width: 1; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
+.light-switch .shade { fill: var(--lamp); stroke: color-mix(in srgb, var(--lamp) 55%, var(--ink-3)); transition: fill .6s ease, stroke .6s ease; }
+.light-switch:hover { color: var(--ink); }
+.light-switch:hover .shade { stroke: currentColor; }
+:root[data-theme="dark"] .light-switch::before { opacity: 0; }
+:root[data-theme="dark"] .light-switch .shade { fill: transparent; stroke: currentColor; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .light-switch::before { opacity: 0; }
+  :root:not([data-theme="light"]) .light-switch .shade { fill: transparent; stroke: currentColor; }
+}
+
 .menu-toggle {
   display: none; align-items: center; gap: .7rem;
   background: none; border: 0; padding: .6rem 0; margin-right: -.1rem; cursor: pointer; color: var(--ink);
@@ -502,7 +530,8 @@ a:hover .arr path { transform: translateX(3px); }
   .nav a::after { display: none; }
   .nav a[aria-current="page"] { font-style: italic; }
   .menu-open .nav { opacity: 1; visibility: visible; }
-  .menu-toggle { display: inline-flex; }
+  .menu-toggle { display: inline-flex; order: 2; }
+  .light-switch { order: 1; margin: 0 -.4rem 0 auto; }
   .site-header { z-index: 60; }
   .menu-open .site-header .wrap { position: relative; }
 
