@@ -49,4 +49,8 @@ medias/                    Original photos and files (not used by the site)
    - `CNAME` for `www` → `<user>.github.io`
    - Enable *Enforce HTTPS* once the certificate is issued.
 
+Audience: every page except the redirect stubs loads Umami from `umami.y-l.fr` (cookieless,
+self-hosted on kubes2; website ID in the `<script>` before `</head>`). `data-domains` keeps local
+previews out of the counts. The legal page describes it.
+
 Local preview: `python3 -m http.server` then http://localhost:8000.
