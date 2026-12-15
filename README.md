@@ -7,7 +7,7 @@ Static HTML, CSS and JS: no build step and no dependencies.
 
 ```
 index.html                 Home: the room (lamp and divan), the two practices, Redon quay, questions, appointment
-pages/qui-suis-je.html     Same URLs as the old site (/pages/qui-suis-je)
+pages/qui-suis-je.html     Same URLs as the old site (/pages/qui-suis-je); links use these clean URLs, never .html
 pages/consultations.html
 legal.html                 /legal
 404.html                   Served by GitHub Pages for any missing URL (absolute paths)
@@ -16,7 +16,6 @@ assets/js/main.js          Mobile menu, the one-time line drawing, photo lightbo
 assets/img/                Vector logo (logo-nb.svg), favicons, photos (.webp), og-image
 assets/fonts/              Cormorant Garamond (roman, italic) and EB Garamond, self-hosted (OFL),
                            subset to Latin with small caps and old-style figures kept
-medias/                    Original photos and files (not used by the site)
 ```
 
 ## Design rules
@@ -53,4 +52,12 @@ Audience: every page except the redirect stubs loads Umami from `umami.y-l.fr/y.
 self-hosted on kubes2; website ID in the `<script>` before `</head>`). `data-domains` keeps local
 previews out of the counts. The legal page describes it.
 
-Local preview: `python3 -m http.server` then http://localhost:8000.
+Audience events: every Doctolib, phone, email and directions link carries `data-umami-event`
+(`doctolib`, `telephone`, `email`, `itineraire`), counted in Umami under Events.
+
+Structured data (home page): a `Person`, one `ProfessionalService` per office (linked to its
+Google Business Profile) and the `FAQPage`, generated from the visible questions: keep them in step.
+Facts added from the Doctolib profile (free first meeting, payment, Redon access, RPPS): keep them in step with it.
+
+Local preview: `npx serve` then http://localhost:3000. It resolves the clean URLs
+(`/pages/consultations`) as GitHub Pages does; plain `python3 -m http.server` does not.

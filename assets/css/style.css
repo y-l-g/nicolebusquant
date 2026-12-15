@@ -291,8 +291,9 @@ a:hover .arr path { transform: translateX(3px); }
   font-weight: 300; line-height: .92; letter-spacing: -.018em;
   margin: 0 0 0 -.04em;
 }
-.hero-title span { display: block; }
+.hero-name > span { display: block; }
 .hero-sub {
+  display: block; font-family: var(--f-text); font-weight: 400; letter-spacing: 0;
   margin: clamp(1.5rem, 3vh, 2.2rem) 0 clamp(2.2rem, 4.6vh, 3rem);
   font-size: clamp(1.18rem, 1rem + .5vw, 1.42rem); line-height: 1.45; color: var(--ink-2);
   max-width: 22em;
@@ -316,7 +317,8 @@ a:hover .arr path { transform: translateX(3px); }
 }
 .cab h3 { grid-column: 1 / -1; font-size: clamp(1.7rem, 1.2rem + 1.2vw, 2.25rem); font-weight: 400; line-height: 1.1; margin-left: -.03em; }
 .cab address { grid-column: 1; grid-row: 2; color: var(--ink-2); font-size: 1.04rem; line-height: 1.5; }
-.cab .more { grid-column: 2; grid-row: 2; }   /* sur la première ligne de l'adresse, même si elle se coupe */
+.cab .more { grid-column: 2; grid-row: 2; }
+.cab .cab-note { grid-column: 1 / -1; grid-row: 3; margin: 0; color: var(--ink-2); font-size: .96rem; line-height: 1.5; }   /* sur la première ligne de l'adresse, même si elle se coupe */
 
 /* ---------- Accueil : le quai ---------- */
 .port { padding-top: calc(var(--section) * .8); }
@@ -394,6 +396,8 @@ a:hover .arr path { transform: translateX(3px); }
 .bio > .aside { grid-column: 1 / span 3; padding-top: .35em; }
 .bio > .n-1 { grid-row: 3 / span 3; }
 .bio > .n-adeli { grid-row: 6; }
+.n-adeli .id { display: block; }
+.n-adeli .id + .id { margin-top: 1.1rem; }
 
 /* tarif */
 .fee { margin-top: clamp(3.5rem, 7vw, 5.5rem); padding-top: clamp(2rem, 3.5vw, 2.8rem); border-top: 1px solid var(--rule); align-items: baseline; }
