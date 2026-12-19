@@ -29,7 +29,7 @@
     edge();
   }
 
-  /* Le trait : il part du bord gauche de l'écran, dessine la lampe (et le divan),
+  /* Le trait : il part du bord gauche de l'écran, dessine la lampe,
      puis repart jusqu'au bord droit. Épaisseur constante à l'écran. */
   const ills = $$('svg.ill');
   const fit = () => ills.forEach(svg => {

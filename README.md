@@ -6,7 +6,7 @@ Static HTML, CSS and JS: no build step and no dependencies.
 ## Structure
 
 ```
-index.html                 Home: the room (lamp and divan), the two practices, Redon quay, questions, appointment
+index.html                 Home: the lamp, the two practices, Redon quay, questions, appointment
 pages/qui-suis-je.html     Same URLs as the old site (/pages/qui-suis-je); links use these clean URLs, never .html
 pages/consultations.html
 legal.html                 /legal
@@ -21,7 +21,7 @@ assets/fonts/              Cormorant Garamond (roman, italic) and EB Garamond, s
 ## Design rules
 
 - **One line.** Every page has a single continuous stroke running along the floor,
-  edge to edge. It draws the lamp on every page and, on the home page, the divan.
+  edge to edge. It draws the same lamp on every page, larger on the home page.
   On the home page it is traced once on load, from the left edge of the screen to
   the right one; on the other pages it is simply there.
 - **One light.** The lamp's glow is the only warm colour. It is dimmed on the
